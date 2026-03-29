@@ -1,73 +1,78 @@
-# React + TypeScript + Vite
+# Dynamic Form & Table
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Overview
 
-Currently, two official plugins are available:
+This project is a configuration-driven React application that dynamically renders a **Form** and a **Table** using JSON schema and configuration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+# Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* React + TypeScript
+* Tailwind CSS
+* @tanstack/react-table
+* React Hook Form
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# Setup Instructions
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Features
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Dynamic Form
+
+- Built using JSON schema
+- Supports text, number, select, checkbox, date
+- Required validation
+- Default values support
+- Conditional fields (e.g., show Joining Date only for Admin)
+
+---
+
+### Dynamic Table
+
+- Dynamic columns from configuration
+- Sorting on column click
+- Pagination with page numbers
+- Page size selection
+- Global search (filtering)
+- Custom rendering:
+
+  - Status → Active / Inactive
+
+---
+
+## Application Flow
+
+1. User fills the form
+2. Submits data
+3. Data is added to dataset
+4. Table updates instantly (latest record on top)
+
+---
+
+## Design Decisions
+
+- **Schema-driven approach**
+  Form and table are generated from configuration, making components reusable and scalable.
+
+- **Separation of concerns**
+
+  - Form logic handled in `FormRenderer`
+  - Table logic handled in `TableRenderer`
+
+- **React Hook Form**
+  Used for efficient form state management and validation.
+
+- **TanStack Table**
+  Used for advanced table features like sorting, filtering, and pagination.
+
+- **TypeScript**
+  Ensures type safety and better maintainability.
